@@ -16,15 +16,13 @@ Supported model IDs:
 
 Creates one or more images from a text prompt.
 
-<Columns cols={2}>
-  <div>
-    ### Request
+### Request
 
-    Send the generation request as JSON.
-  </div>
-  <div>
+Send the generation request as JSON.
 
-```bash
+<RequestExample>
+
+```bash Request
 curl https://byterouter.ai/v1/images/generations \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $BYTEROUTER_API_KEY" \
@@ -39,8 +37,8 @@ curl https://byterouter.ai/v1/images/generations \
     "response_format": "url"
   }'
 ```
-  </div>
-</Columns>
+
+</RequestExample>
 
 ### Body parameters
 
@@ -117,15 +115,13 @@ curl https://byterouter.ai/v1/images/generations \
 
 </Accordion>
 
-<Columns cols={2}>
-  <div>
-    ### Response
+### Response
 
-    The response includes a `data` array. The generated image URL is returned in `data[].url`. `response_format` is fixed to `url`; `b64_json` is not currently supported.
-  </div>
-  <div>
+The response includes a `data` array. The generated image URL is returned in `data[].url`. `response_format` is fixed to `url`; `b64_json` is not currently supported.
 
-```json
+<ResponseExample>
+
+```json Response
 {
   "created": 1713833628,
   "data": [
@@ -138,8 +134,8 @@ curl https://byterouter.ai/v1/images/generations \
   "size": "1024x1024"
 }
 ```
-  </div>
-</Columns>
+
+</ResponseExample>
 
 ## 2. Edit an image
 
@@ -147,15 +143,13 @@ curl https://byterouter.ai/v1/images/generations \
 
 Use a JSON request body and pass source images through `images[].image_url`. HTTPS URLs and Base64 data URLs are supported, with up to 16 images.
 
-<Columns cols={2}>
-  <div>
-    ### JSON request
+### JSON request
 
-    Use a JSON request body and pass source images through `images[].image_url`.
-  </div>
-  <div>
+Use a JSON request body and pass source images through `images[].image_url`.
 
-```bash
+<RequestExample>
+
+```bash Request
 curl https://byterouter.ai/images/edits \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $BYTEROUTER_API_KEY" \
@@ -174,8 +168,8 @@ curl https://byterouter.ai/images/edits \
     ]
   }'
 ```
-  </div>
-</Columns>
+
+</RequestExample>
 
 ### Edit request parameters
 
@@ -204,15 +198,13 @@ curl https://byterouter.ai/images/edits \
 | `svg` | object | SVG authoring configuration; requires `output_format=svg`. |
 
 
-<Columns cols={2}>
-  <div>
-    ### Response
+### Response
 
-    The edit endpoint returns the same `ImagesResponse` structure as generation. The generated image URL is returned in `data[].url`. `response_format` is fixed to `url`; `b64_json` is not currently supported.
-  </div>
-  <div>
+The edit endpoint returns the same `ImagesResponse` structure as generation. The generated image URL is returned in `data[].url`. `response_format` is fixed to `url`; `b64_json` is not currently supported.
 
-```json
+<ResponseExample>
+
+```json Response
 {
   "created": 1713833628,
   "data": [
@@ -225,5 +217,5 @@ curl https://byterouter.ai/images/edits \
   "size": "1024x1024"
 }
 ```
-  </div>
-</Columns>
+
+</ResponseExample>
