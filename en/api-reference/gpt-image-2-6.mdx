@@ -3,16 +3,6 @@ title: 'GPT Image 2.6'
 description: 'Generate and edit images with GPT Image 2.6 using the ByteRouter API'
 ---
 
-Generate and edit images with **GPT Image 2.6** using the two endpoints below. All examples use `curl`.
-
-## Before you start
-
-Set your API key:
-
-```bash
-export BYTEROUTER_API_KEY="your-api-key"
-```
-
 Supported model IDs:
 
 - `gpt-image-2.6-flare`
@@ -33,10 +23,12 @@ curl https://byterouter.ai/v1/images/generations \
   -d '{
     "model": "gpt-image-2.6-flare",
     "prompt": "A cute baby sea otter",
-    "n": 1,
     "size": "1024x1024",
     "quality": "auto",
-    "output_format": "png"
+    "background": "auto",
+    "output_format": "png",
+    "n": 1,
+    "response_format": "url"
   }'
 ```
 
@@ -44,43 +36,184 @@ curl https://byterouter.ai/v1/images/generations \
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `model` | string | Required. Use a supported model ID listed above. |
-| `prompt` | string | Required. Image description; maximum length is 32,000 characters. |
-| `background` | `transparent` / `opaque` / `auto` | Defaults to `auto`. Transparent output requires a supported model and `png` or `webp`. |
-| `complexity` | `low` / `medium` / `high` | Planning effort, independent of rendering quality. |
-| `frame_count` | integer | GIF frame count, from 2 to 16. Only used with `output_format=gif`; defaults to 9. |
-| `frame_duration_ms` | integer | GIF frame delay in milliseconds; minimum 20 and defaults to 200. |
+| `model` | string | Required. Use a model ID listed on this page. |
+| `prompt` | string | Required. Image description; maximum 32,000 characters. |
+| `size` | string | Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024`, or `1024x1536`. Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`. The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes until their scheduled shutdown on February 10, 2027. Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5, resolutions above `2560x1440` are experimental. See the table below for common sizes. |
+| `quality` | `low` / `medium` / `high` / `xhigh` / `max` / `auto` | Output quality; defaults to `auto`. |
+| `background` | `transparent` / `opaque` / `auto` | Defaults to `auto`. Transparent output requires `png` or `webp`. |
+| `output_format` | `png` / `webp` / `jpeg` / `gif` / `svg` | Output format; defaults to `png`. |
+| `complexity` | `low` / `medium` / `high` | Planning effort. |
+| `frame_count` | integer | GIF frame count, from 2 to 16; GIF only. |
+| `frame_duration_ms` | integer | GIF frame delay; minimum 20 ms. |
 | `moderation` | `low` / `auto` | Content moderation level; defaults to `auto`. |
 | `n` | integer | Number of images, from 1 to 10; defaults to 1. |
-| `output_format` | `png` / `webp` / `jpeg` / `gif` / `svg` | Output format; defaults to `png`. |
-| `quality` | `low` / `medium` / `high` / `xhigh` / `max` / `auto` | Output quality; defaults to `auto`. |
-| `size` | string | Defaults to `auto`. Common sizes include `1024x1024`, `1536x1024`, and `1024x1536`. |
-| `stream` | boolean | Stream partial images; defaults to `false`. |
-| `safety_identifier` | string | Stable end-user identifier for safety monitoring; maximum length is 128. |
 | `output_compression` | integer | Compression from 0 to 100 for `webp` or `jpeg`. |
-| `partial_images` | integer | Partial streaming images, from 0 to 3; defaults to 0. |
-| `response_format` | `url` / `b64_json` | Legacy parameter for retired image models. GPT Image models return Base64 data and do not support this parameter. |
-| `svg` | object | SVG authoring configuration. Requires `output_format=svg` and `n=1`; streaming and partial images are not supported. |
-| `user` | string | Deprecated. Use `safety_identifier` instead. |
+| `partial_images` | integer | Partial streaming images, from 0 to 3. |
+| `safety_identifier` | string | Stable end-user identifier; maximum length 128. |
+| `stream` | boolean | Stream partial images; defaults to `false`. |
+| `svg` | object | SVG authoring configuration; requires `output_format=svg`. |
+| `response_format` | `url` | Fixed to `url`. `b64_json` is not currently supported. |
+
+
+### Common size examples
+
+| Tier | Aspect ratio | Size |
+| --- | --- | --- |
+| 1K | 1:1 | 1024x1024 |
+| 1K | 1:2 | 576x1152 |
+| 1K | 2:1 | 1152x576 |
+| 1K | 1:3 | 480x1440 |
+| 1K | 3:1 | 1440x480 |
+| 1K | 2:3 | 1024x1536 |
+| 1K | 3:2 | 1536x1024 |
+| 1K | 3:4 | 768x1024 |
+| 1K | 4:3 | 1024x768 |
+| 1K | 4:5 | 768x960 |
+| 1K | 5:4 | 960x768 |
+| 1K | 9:16 | 864x1536 |
+| 1K | 16:9 | 1536x864 |
+| 1K | 21:9 | 2016x864 |
+| 1K | 9:21 | 864x2016 |
+| 2K | 1:1 | 2048x2048 |
+| 2K | 1:2 | 1024x2048 |
+| 2K | 2:1 | 2048x1024 |
+| 2K | 1:3 | 672x2016 |
+| 2K | 3:1 | 2016x672 |
+| 2K | 2:3 | 1344x2016 |
+| 2K | 3:2 | 2016x1344 |
+| 2K | 3:4 | 1536x2048 |
+| 2K | 4:3 | 2048x1536 |
+| 2K | 4:5 | 1600x2000 |
+| 2K | 5:4 | 2000x1600 |
+| 2K | 9:16 | 1152x2048 |
+| 2K | 16:9 | 2048x1152 |
+| 2K | 21:9 | 2016x864 |
+| 2K | 9:21 | 864x2016 |
+| 4K | 1:1 | 2880x2880 |
+| 4K | 1:2 | 1920x3840 |
+| 4K | 2:1 | 3840x1920 |
+| 4K | 1:3 | 1280x3840 |
+| 4K | 3:1 | 3840x1280 |
+| 4K | 2:3 | 2352x3520 |
+| 4K | 3:2 | 3520x2352 |
+| 4K | 3:4 | 2480x3312 |
+| 4K | 4:3 | 3312x2480 |
+| 4K | 4:5 | 2560x3200 |
+| 4K | 5:4 | 3200x2560 |
+| 4K | 9:16 | 2160x3840 |
+| 4K | 16:9 | 3840x2160 |
+| 4K | 21:9 | 3840x1648 |
+| 4K | 9:21 | 1648x3840 |
 
 ### Response
 
-The response includes a `data` array. For GPT Image models, each generated image normally includes `data[].b64_json`. It may also include `created`, `model`, `output_format`, `quality`, `size`, and token `usage`.
+The response includes a `data` array. The generated image URL is returned in `data[].url`. `response_format` is fixed to `url`; `b64_json` is not currently supported.
 
 ## 2. Edit an image
 
 **POST** `/images/edits`
 
-Edits an existing image with a prompt. This endpoint uses `multipart/form-data`; upload the source image with `-F`.
+Use a JSON request body and pass source images through `images[].image_url`. HTTPS URLs and Base64 data URLs are supported, with up to 16 images.
 
-### Request
+### JSON request
 
 ```bash
 curl https://byterouter.ai/images/edits \
+  -H "Content-Type: application/json" \
   -H "Authorization: Bearer $BYTEROUTER_API_KEY" \
-  -F "model=gpt-image-2.6-flare" \
-  -F "image=@input.png" \
-  -F "prompt=Remove the background and keep the subject unchanged"
+  -d '{
+    "model": "gpt-image-2.6-flare",
+    "prompt": "Remove the background and keep the subject unchanged",
+    ],
+    "size": "1024x1024",
+    "quality": "auto",
+    "background": "auto",
+    "output_format": "png",
+    "response_format": "url"
+    "images": [
+      {
+        "image_url": "https://example.com/input.png"
+      }
+  }'
 ```
 
-The edit response uses the same structure as image generation. Read the generated Base64 image from `data[].b64_json` when returned.
+### Edit request parameters
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `model` | string | Optional. Use a model ID listed on this page. |
+| `prompt` | string | Required. Edit description, from 1 to 32,000 characters. |
+| `size` | string | Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024`, or `1024x1536`. Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes. Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5, resolutions above `2560x1440` are experimental. See the table below for common sizes. |
+| `quality` | string | `low`, `medium`, `high`, `xhigh`, `max`, or `auto`. |
+| `background` | `transparent` / `opaque` / `auto` | Background type; defaults to `auto`. |
+| `output_format` | string | `png`, `webp`, `jpeg`, `gif`, or `svg`. |
+| `images` | array | Required unless `previous_request_id` is used. Up to 16 images. |
+| `images[].image_url` | string | Required. HTTPS URL or Base64 data URL. |
+| `complexity` | `low` / `medium` / `high` | Planning effort. |
+| `encrypted_edit_state` | string | Send the latest edit state to continue an edit. |
+| `input_fidelity` | `high` / `low` | Legacy input matching control; omit for GPT Image 2 and later. |
+| `mask` | object | Optional mask using `image_url` or `file_id`. |
+| `markup` | object | Optional transparent PNG overlay; supported by GPT Image 2.5 and 2.6. |
+| `n` | integer | Number of edited images, from 1 to 10; defaults to 1. |
+| `output_compression` | integer | Compression from 0 to 100 for `jpeg` or `webp`. |
+| `partial_images` | integer | Partial streaming images, from 0 to 3. |
+| `previous_request_id` | string | Continue a stored edit; `images` can be omitted. |
+| `safety_identifier` | string | Stable end-user identifier for safety monitoring. |
+| `store` | boolean | Save the edit for use with `previous_request_id`. |
+| `stream` | boolean | Stream partial images. |
+| `svg` | object | SVG authoring configuration; requires `output_format=svg`. |
+
+
+### Common size examples
+
+| Tier | Aspect ratio | Size |
+| --- | --- | --- |
+| 1K | 1:1 | 1024x1024 |
+| 1K | 1:2 | 576x1152 |
+| 1K | 2:1 | 1152x576 |
+| 1K | 1:3 | 480x1440 |
+| 1K | 3:1 | 1440x480 |
+| 1K | 2:3 | 1024x1536 |
+| 1K | 3:2 | 1536x1024 |
+| 1K | 3:4 | 768x1024 |
+| 1K | 4:3 | 1024x768 |
+| 1K | 4:5 | 768x960 |
+| 1K | 5:4 | 960x768 |
+| 1K | 9:16 | 864x1536 |
+| 1K | 16:9 | 1536x864 |
+| 1K | 21:9 | 2016x864 |
+| 1K | 9:21 | 864x2016 |
+| 2K | 1:1 | 2048x2048 |
+| 2K | 1:2 | 1024x2048 |
+| 2K | 2:1 | 2048x1024 |
+| 2K | 1:3 | 672x2016 |
+| 2K | 3:1 | 2016x672 |
+| 2K | 2:3 | 1344x2016 |
+| 2K | 3:2 | 2016x1344 |
+| 2K | 3:4 | 1536x2048 |
+| 2K | 4:3 | 2048x1536 |
+| 2K | 4:5 | 1600x2000 |
+| 2K | 5:4 | 2000x1600 |
+| 2K | 9:16 | 1152x2048 |
+| 2K | 16:9 | 2048x1152 |
+| 2K | 21:9 | 2016x864 |
+| 2K | 9:21 | 864x2016 |
+| 4K | 1:1 | 2880x2880 |
+| 4K | 1:2 | 1920x3840 |
+| 4K | 2:1 | 3840x1920 |
+| 4K | 1:3 | 1280x3840 |
+| 4K | 3:1 | 3840x1280 |
+| 4K | 2:3 | 2352x3520 |
+| 4K | 3:2 | 3520x2352 |
+| 4K | 3:4 | 2480x3312 |
+| 4K | 4:3 | 3312x2480 |
+| 4K | 4:5 | 2560x3200 |
+| 4K | 5:4 | 3200x2560 |
+| 4K | 9:16 | 2160x3840 |
+| 4K | 16:9 | 3840x2160 |
+| 4K | 21:9 | 3840x1648 |
+| 4K | 9:21 | 1648x3840 |
+
+### Response
+
+The edit endpoint returns the same `ImagesResponse` structure as generation. The generated image URL is returned in `data[].url`. `response_format` is fixed to `url`; `b64_json` is not currently supported.
