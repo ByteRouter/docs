@@ -1,0 +1,88 @@
+---
+title: 'GPT Image 2.5'
+description: 'Generate and edit images with GPT Image 2.5 using the ByteRouter API'
+---
+
+Generate and edit images with **GPT Image 2.5** using the two endpoints below. All examples use `curl`.
+
+## Before you start
+
+Set your API key:
+
+```bash
+export BYTEROUTER_API_KEY="your-api-key"
+```
+
+Supported model IDs:
+
+- `gpt-image-2.5-sunburst`
+- `gpt-image-2.5-sunburst-2026-09-08`
+- `gpt-image-2.5-flare`
+- `gpt-image-2.5-flare-2026-09-08`
+
+## 1. Generate an image
+
+**POST** `/v1/images/generations`
+
+Creates one or more images from a text prompt.
+
+### Request
+
+```bash
+curl https://byterouter.ai/v1/images/generations \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $BYTEROUTER_API_KEY" \
+  -d '{
+    "model": "gpt-image-2.5-sunburst",
+    "prompt": "A cute baby sea otter",
+    "n": 1,
+    "size": "1024x1024",
+    "quality": "auto",
+    "output_format": "png"
+  }'
+```
+
+### Body parameters
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `model` | string | Required. Use a supported model ID listed above. |
+| `prompt` | string | Required. Image description; maximum length is 32,000 characters. |
+| `background` | `transparent` / `opaque` / `auto` | Defaults to `auto`. Transparent output requires a supported model and `png` or `webp`. |
+| `complexity` | `low` / `medium` / `high` | Planning effort, independent of rendering quality. |
+| `frame_count` | integer | GIF frame count, from 2 to 16. Only used with `output_format=gif`; defaults to 9. |
+| `frame_duration_ms` | integer | GIF frame delay in milliseconds; minimum 20 and defaults to 200. |
+| `moderation` | `low` / `auto` | Content moderation level; defaults to `auto`. |
+| `n` | integer | Number of images, from 1 to 10; defaults to 1. |
+| `output_format` | `png` / `webp` / `jpeg` / `gif` / `svg` | Output format; defaults to `png`. |
+| `quality` | `low` / `medium` / `high` / `xhigh` / `max` / `auto` | Output quality; defaults to `auto`. |
+| `size` | string | Defaults to `auto`. Common sizes include `1024x1024`, `1536x1024`, and `1024x1536`. |
+| `stream` | boolean | Stream partial images; defaults to `false`. |
+| `safety_identifier` | string | Stable end-user identifier for safety monitoring; maximum length is 128. |
+| `output_compression` | integer | Compression from 0 to 100 for `webp` or `jpeg`. |
+| `partial_images` | integer | Partial streaming images, from 0 to 3; defaults to 0. |
+| `response_format` | `url` / `b64_json` | Legacy parameter for retired image models. GPT Image models return Base64 data and do not support this parameter. |
+| `svg` | object | SVG authoring configuration. Requires `output_format=svg` and `n=1`; streaming and partial images are not supported. |
+| `user` | string | Deprecated. Use `safety_identifier` instead. |
+
+### Response
+
+The response includes a `data` array. For GPT Image models, each generated image normally includes `data[].b64_json`. It may also include `created`, `model`, `output_format`, `quality`, `size`, and token `usage`.
+
+## 2. Edit an image
+
+**POST** `/images/edits`
+
+Edits an existing image with a prompt. This endpoint uses `multipart/form-data`; upload the source image with `-F`.
+
+### Request
+
+```bash
+curl https://byterouter.ai/images/edits \
+  -H "Authorization: Bearer $BYTEROUTER_API_KEY" \
+  -F "model=gpt-image-2.5-sunburst" \
+  -F "image=@input.png" \
+  -F "prompt=Remove the background and keep the subject unchanged"
+```
+
+The edit response uses the same structure as image generation. Read the generated Base64 image from `data[].b64_json` when returned.

@@ -1,0 +1,85 @@
+---
+title: 'GPT Image 2'
+description: '使用 ByteRouter API 生成和编辑 GPT Image 2 图像'
+---
+
+使用下面两个端点调用 **GPT Image 2** 生成和编辑图像。所有示例均使用 `curl`。
+
+## 准备工作
+
+设置 API Key：
+
+```bash
+export BYTEROUTER_API_KEY="your-api-key"
+```
+
+支持的模型 ID：
+
+- `gpt-image-2`
+
+## 1. 生成图像
+
+**POST** `/v1/images/generations`
+
+根据文本提示词生成一个或多个图像。
+
+### 请求
+
+```bash
+curl https://byterouter.ai/v1/images/generations \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $BYTEROUTER_API_KEY" \
+  -d '{
+    "model": "gpt-image-2",
+    "prompt": "一只可爱的海獭宝宝",
+    "n": 1,
+    "size": "1024x1024",
+    "quality": "auto",
+    "output_format": "png"
+  }'
+```
+
+### 请求参数
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `model` | string | 必填。使用上方列出的模型 ID。 |
+| `prompt` | string | 必填。图像描述，最大长度为 32,000 个字符。 |
+| `background` | `transparent` / `opaque` / `auto` | 默认为 `auto`。透明输出需要支持该功能的模型以及 `png` 或 `webp`。 |
+| `complexity` | `low` / `medium` / `high` | 规划复杂度，与渲染质量相互独立。 |
+| `frame_count` | integer | GIF 帧数，范围为 2 到 16。仅用于 `output_format=gif`，默认值为 9。 |
+| `frame_duration_ms` | integer | GIF 每帧延迟（毫秒），最小值为 20，默认值为 200。 |
+| `moderation` | `low` / `auto` | 内容审核级别，默认为 `auto`。 |
+| `n` | integer | 生成数量，范围为 1 到 10，默认为 1。 |
+| `output_format` | `png` / `webp` / `jpeg` / `gif` / `svg` | 输出格式，默认为 `png`。 |
+| `quality` | `low` / `medium` / `high` / `xhigh` / `max` / `auto` | 输出质量，默认为 `auto`。 |
+| `size` | string | 默认为 `auto`。常用尺寸包括 `1024x1024`、`1536x1024` 和 `1024x1536`。 |
+| `stream` | boolean | 是否返回部分图像流，默认为 `false`。 |
+| `safety_identifier` | string | 用于安全监控的稳定终端用户标识符，最大长度为 128。 |
+| `output_compression` | integer | `webp` 或 `jpeg` 的压缩级别，范围为 0 到 100。 |
+| `partial_images` | integer | 部分图像数量，范围为 0 到 3，默认为 0。 |
+| `response_format` | `url` / `b64_json` | 已退役图像模型的旧参数。GPT Image 模型返回 Base64 数据，不支持此参数。 |
+| `svg` | object | SVG 生成配置，需要 `output_format=svg` 和 `n=1`；不支持流式响应或部分图像。 |
+| `user` | string | 已弃用，请改用 `safety_identifier`。 |
+
+### 响应
+
+响应包含 `data` 数组。对于 GPT Image 模型，每个生成图像通常包含 `data[].b64_json`。响应还可能包含 `created`、`model`、`output_format`、`quality`、`size` 和 token `usage`。
+
+## 2. 编辑图像
+
+**POST** `/images/edits`
+
+使用提示词编辑已有图像。此端点使用 `multipart/form-data`，请通过 `-F` 上传源图像。
+
+### 请求
+
+```bash
+curl https://byterouter.ai/images/edits \
+  -H "Authorization: Bearer $BYTEROUTER_API_KEY" \
+  -F "model=gpt-image-2" \
+  -F "image=@input.png" \
+  -F "prompt=移除背景并保持主体不变"
+```
+
+编辑响应与生图响应使用相同结构。模型返回 Base64 图像时，请从 `data[].b64_json` 读取结果。
