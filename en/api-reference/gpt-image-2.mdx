@@ -1,6 +1,8 @@
 ---
 title: 'GPT Image 2'
 description: 'Generate and edit images with GPT Image 2 using the ByteRouter API'
+keywords: ['image generation', 'image editing', 'GPT Image', 'images/generations', 'images/edits']
+mode: wide
 ---
 
 Supported model IDs:
@@ -13,7 +15,13 @@ Supported model IDs:
 
 Creates one or more images from a text prompt.
 
-### Request
+<Columns cols={2}>
+  <div>
+    ### Request
+
+    Send the generation request as JSON.
+  </div>
+  <div>
 
 ```bash
 curl https://byterouter.ai/v1/images/generations \
@@ -30,12 +38,14 @@ curl https://byterouter.ai/v1/images/generations \
     "response_format": "url"
   }'
 ```
+  </div>
+</Columns>
 
 ### Body parameters
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `model` | string | Required. Use a model ID listed on this page. |
+| `model` | string | Required. Use a supported model ID. |
 | `prompt` | string | Required. Image description; maximum 32,000 characters. |
 | `size` | string | Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024`, or `1024x1536`. Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`. The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes until their scheduled shutdown on February 10, 2027. Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5, resolutions above `2560x1440` are experimental. See the table below for common sizes. |
 | `quality` | `low` / `medium` / `high` / `xhigh` / `max` / `auto` | Output quality; defaults to `auto`. |
@@ -54,7 +64,7 @@ curl https://byterouter.ai/v1/images/generations \
 | `response_format` | `url` | Fixed to `url`. `b64_json` is not currently supported. |
 
 
-### Common size examples
+<Accordion title="Common size examples">
 
 | Tier | Aspect ratio | Size |
 | --- | --- | --- |
@@ -104,9 +114,31 @@ curl https://byterouter.ai/v1/images/generations \
 | 4K | 21:9 | 3840x1648 |
 | 4K | 9:21 | 1648x3840 |
 
-### Response
+</Accordion>
 
-The response includes a `data` array. The generated image URL is returned in `data[].url`. `response_format` is fixed to `url`; `b64_json` is not currently supported.
+<Columns cols={2}>
+  <div>
+    ### Response
+
+    The response includes a `data` array. The generated image URL is returned in `data[].url`. `response_format` is fixed to `url`; `b64_json` is not currently supported.
+  </div>
+  <div>
+
+```json
+{
+  "created": 1713833628,
+  "data": [
+    {
+      "url": "https://example.com/generated-image.png"
+    }
+  ],
+  "model": "gpt-image-2.6-flare",
+  "output_format": "png",
+  "size": "1024x1024"
+}
+```
+  </div>
+</Columns>
 
 ## 2. Edit an image
 
@@ -114,7 +146,13 @@ The response includes a `data` array. The generated image URL is returned in `da
 
 Use a JSON request body and pass source images through `images[].image_url`. HTTPS URLs and Base64 data URLs are supported, with up to 16 images.
 
-### JSON request
+<Columns cols={2}>
+  <div>
+    ### JSON request
+
+    Use a JSON request body and pass source images through `images[].image_url`.
+  </div>
+  <div>
 
 ```bash
 curl https://byterouter.ai/images/edits \
@@ -123,24 +161,26 @@ curl https://byterouter.ai/images/edits \
   -d '{
     "model": "gpt-image-2",
     "prompt": "Remove the background and keep the subject unchanged",
-    ],
     "size": "1024x1024",
     "quality": "auto",
     "background": "auto",
     "output_format": "png",
-    "response_format": "url"
+    "response_format": "url",
     "images": [
       {
         "image_url": "https://example.com/input.png"
       }
+    ]
   }'
 ```
+  </div>
+</Columns>
 
 ### Edit request parameters
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `model` | string | Optional. Use a model ID listed on this page. |
+| `model` | string | Optional. Use a supported model ID. |
 | `prompt` | string | Required. Edit description, from 1 to 32,000 characters. |
 | `size` | string | Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024`, or `1024x1536`. Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes. Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5, resolutions above `2560x1440` are experimental. See the table below for common sizes. |
 | `quality` | string | `low`, `medium`, `high`, `xhigh`, `max`, or `auto`. |
@@ -163,56 +203,26 @@ curl https://byterouter.ai/images/edits \
 | `svg` | object | SVG authoring configuration; requires `output_format=svg`. |
 
 
-### Common size examples
+<Columns cols={2}>
+  <div>
+    ### Response
 
-| Tier | Aspect ratio | Size |
-| --- | --- | --- |
-| 1K | 1:1 | 1024x1024 |
-| 1K | 1:2 | 576x1152 |
-| 1K | 2:1 | 1152x576 |
-| 1K | 1:3 | 480x1440 |
-| 1K | 3:1 | 1440x480 |
-| 1K | 2:3 | 1024x1536 |
-| 1K | 3:2 | 1536x1024 |
-| 1K | 3:4 | 768x1024 |
-| 1K | 4:3 | 1024x768 |
-| 1K | 4:5 | 768x960 |
-| 1K | 5:4 | 960x768 |
-| 1K | 9:16 | 864x1536 |
-| 1K | 16:9 | 1536x864 |
-| 1K | 21:9 | 2016x864 |
-| 1K | 9:21 | 864x2016 |
-| 2K | 1:1 | 2048x2048 |
-| 2K | 1:2 | 1024x2048 |
-| 2K | 2:1 | 2048x1024 |
-| 2K | 1:3 | 672x2016 |
-| 2K | 3:1 | 2016x672 |
-| 2K | 2:3 | 1344x2016 |
-| 2K | 3:2 | 2016x1344 |
-| 2K | 3:4 | 1536x2048 |
-| 2K | 4:3 | 2048x1536 |
-| 2K | 4:5 | 1600x2000 |
-| 2K | 5:4 | 2000x1600 |
-| 2K | 9:16 | 1152x2048 |
-| 2K | 16:9 | 2048x1152 |
-| 2K | 21:9 | 2016x864 |
-| 2K | 9:21 | 864x2016 |
-| 4K | 1:1 | 2880x2880 |
-| 4K | 1:2 | 1920x3840 |
-| 4K | 2:1 | 3840x1920 |
-| 4K | 1:3 | 1280x3840 |
-| 4K | 3:1 | 3840x1280 |
-| 4K | 2:3 | 2352x3520 |
-| 4K | 3:2 | 3520x2352 |
-| 4K | 3:4 | 2480x3312 |
-| 4K | 4:3 | 3312x2480 |
-| 4K | 4:5 | 2560x3200 |
-| 4K | 5:4 | 3200x2560 |
-| 4K | 9:16 | 2160x3840 |
-| 4K | 16:9 | 3840x2160 |
-| 4K | 21:9 | 3840x1648 |
-| 4K | 9:21 | 1648x3840 |
+    The edit endpoint returns the same `ImagesResponse` structure as generation. The generated image URL is returned in `data[].url`. `response_format` is fixed to `url`; `b64_json` is not currently supported.
+  </div>
+  <div>
 
-### Response
-
-The edit endpoint returns the same `ImagesResponse` structure as generation. The generated image URL is returned in `data[].url`. `response_format` is fixed to `url`; `b64_json` is not currently supported.
+```json
+{
+  "created": 1713833628,
+  "data": [
+    {
+      "url": "https://example.com/generated-image.png"
+    }
+  ],
+  "model": "gpt-image-2.6-flare",
+  "output_format": "png",
+  "size": "1024x1024"
+}
+```
+  </div>
+</Columns>
