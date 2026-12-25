@@ -1,6 +1,8 @@
 ---
 title: 'GPT Image 2'
 description: '使用 ByteRouter API 生成和编辑 GPT Image 2 图像'
+keywords: ['图像生成', '图像编辑', 'GPT Image', 'images/generations', 'images/edits']
+mode: wide
 ---
 
 支持的模型 ID：
@@ -13,7 +15,13 @@ description: '使用 ByteRouter API 生成和编辑 GPT Image 2 图像'
 
 根据文本提示词生成一个或多个图像。
 
-### 请求
+<Columns cols={2}>
+  <div>
+    ### 请求
+
+    使用 JSON 请求体发送生图请求。
+  </div>
+  <div>
 
 ```bash
 curl https://byterouter.ai/v1/images/generations \
@@ -30,12 +38,14 @@ curl https://byterouter.ai/v1/images/generations \
     "response_format": "url"
   }'
 ```
+  </div>
+</Columns>
 
 ### 请求参数
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |
-| `model` | string | 必填。使用本页列出的模型 ID。 |
+| `model` | string | 必填。使用支持的模型 ID。 |
 | `prompt` | string | 必填。图像描述，最大长度为 32,000 个字符。 |
 | `size` | string | 使用 `auto`（默认值）或标准尺寸，例如 `1024x1024`、`1536x1024`、`1024x1536`。Sunburst 和 Flare 也支持 `1536x864` 等自定义 `WIDTHxHEIGHT` 尺寸。已弃用的 `gpt-image-2` 和 `gpt-image-2-2026-04-21` 模型在 2027 年 2 月 10 日计划关闭前支持自定义尺寸。宽和高都必须是 16 的倍数，且不超过 3840 像素；宽高比必须在 1:3 到 3:1 之间，总像素数为 655,360 到 8,294,400。对于 GPT Image 2.5，高于 `2560x1440` 的分辨率属于实验功能。常见尺寸请参见下方表格。 |
 | `quality` | `low` / `medium` / `high` / `xhigh` / `max` / `auto` | 输出质量，默认为 `auto`。 |
@@ -54,7 +64,7 @@ curl https://byterouter.ai/v1/images/generations \
 | `response_format` | `url` | 固定为 `url`。暂不支持 `b64_json`。 |
 
 
-### 常见尺寸示例
+<Accordion title="常见尺寸示例">
 
 | 清晰度 | 宽高比 | 尺寸 |
 | --- | --- | --- |
@@ -104,9 +114,31 @@ curl https://byterouter.ai/v1/images/generations \
 | 4K | 21:9 | 3840x1648 |
 | 4K | 9:21 | 1648x3840 |
 
-### 响应
+</Accordion>
 
-响应包含 `data` 数组，生成图像 URL 位于 `data[].url`。`response_format` 固定为 `url`，暂不支持 `b64_json`。
+<Columns cols={2}>
+  <div>
+    ### 响应
+
+    响应包含 `data` 数组，生成图像 URL 位于 `data[].url`。`response_format` 固定为 `url`，暂不支持 `b64_json`。
+  </div>
+  <div>
+
+```json
+{
+  "created": 1713833628,
+  "data": [
+    {
+      "url": "https://example.com/generated-image.png"
+    }
+  ],
+  "model": "gpt-image-2.6-flare",
+  "output_format": "png",
+  "size": "1024x1024"
+}
+```
+  </div>
+</Columns>
 
 ## 2. 编辑图像
 
@@ -114,7 +146,13 @@ curl https://byterouter.ai/v1/images/generations \
 
 编辑接口使用 JSON 请求体，主要通过 `images[].image_url` 传入源图像。支持 HTTPS URL 或 Base64 Data URL，最多 16 张图像。
 
-### JSON 请求
+<Columns cols={2}>
+  <div>
+    ### JSON 请求
+
+    使用 JSON 请求体，通过 `images[].image_url` 传入源图像。
+  </div>
+  <div>
 
 ```bash
 curl https://byterouter.ai/images/edits \
@@ -123,24 +161,26 @@ curl https://byterouter.ai/images/edits \
   -d '{
     "model": "gpt-image-2",
     "prompt": "移除背景并保持主体不变",
-    ],
     "size": "1024x1024",
     "quality": "auto",
     "background": "auto",
     "output_format": "png",
-    "response_format": "url"
+    "response_format": "url",
     "images": [
       {
         "image_url": "https://example.com/input.png"
       }
+    ]
   }'
 ```
+  </div>
+</Columns>
 
 ### 编辑请求参数
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |
-| `model` | string | 可选。使用本页面列出的模型 ID。 |
+| `model` | string | 可选。使用支持的模型 ID。 |
 | `prompt` | string | 必填。编辑描述，长度为 1 到 32,000 个字符。 |
 | `size` | string | 输出尺寸使用 `auto`（默认值）或标准尺寸，例如 `1024x1024`、`1536x1024`、`1024x1536`。Sunburst 和 Flare 也支持自定义 `WIDTHxHEIGHT` 尺寸。宽和高都必须是 16 的倍数且不超过 3840 像素，宽高比必须在 1:3 到 3:1 之间，总像素数为 655,360 到 8,294,400。对于 GPT Image 2.5，高于 `2560x1440` 的分辨率属于实验功能。常见尺寸请参见下方表格。 |
 | `quality` | string | `low`、`medium`、`high`、`xhigh`、`max` 或 `auto`。 |
@@ -164,56 +204,26 @@ curl https://byterouter.ai/images/edits \
 | `response_format` | `url` | 固定为 `url`。暂不支持 `b64_json`。 |
 
 
-### 常见尺寸示例
+<Columns cols={2}>
+  <div>
+    ### 响应
 
-| 清晰度 | 宽高比 | 尺寸 |
-| --- | --- | --- |
-| 1K | 1:1 | 1024x1024 |
-| 1K | 1:2 | 576x1152 |
-| 1K | 2:1 | 1152x576 |
-| 1K | 1:3 | 480x1440 |
-| 1K | 3:1 | 1440x480 |
-| 1K | 2:3 | 1024x1536 |
-| 1K | 3:2 | 1536x1024 |
-| 1K | 3:4 | 768x1024 |
-| 1K | 4:3 | 1024x768 |
-| 1K | 4:5 | 768x960 |
-| 1K | 5:4 | 960x768 |
-| 1K | 9:16 | 864x1536 |
-| 1K | 16:9 | 1536x864 |
-| 1K | 21:9 | 2016x864 |
-| 1K | 9:21 | 864x2016 |
-| 2K | 1:1 | 2048x2048 |
-| 2K | 1:2 | 1024x2048 |
-| 2K | 2:1 | 2048x1024 |
-| 2K | 1:3 | 672x2016 |
-| 2K | 3:1 | 2016x672 |
-| 2K | 2:3 | 1344x2016 |
-| 2K | 3:2 | 2016x1344 |
-| 2K | 3:4 | 1536x2048 |
-| 2K | 4:3 | 2048x1536 |
-| 2K | 4:5 | 1600x2000 |
-| 2K | 5:4 | 2000x1600 |
-| 2K | 9:16 | 1152x2048 |
-| 2K | 16:9 | 2048x1152 |
-| 2K | 21:9 | 2016x864 |
-| 2K | 9:21 | 864x2016 |
-| 4K | 1:1 | 2880x2880 |
-| 4K | 1:2 | 1920x3840 |
-| 4K | 2:1 | 3840x1920 |
-| 4K | 1:3 | 1280x3840 |
-| 4K | 3:1 | 3840x1280 |
-| 4K | 2:3 | 2352x3520 |
-| 4K | 3:2 | 3520x2352 |
-| 4K | 3:4 | 2480x3312 |
-| 4K | 4:3 | 3312x2480 |
-| 4K | 4:5 | 2560x3200 |
-| 4K | 5:4 | 3200x2560 |
-| 4K | 9:16 | 2160x3840 |
-| 4K | 16:9 | 3840x2160 |
-| 4K | 21:9 | 3840x1648 |
-| 4K | 9:21 | 1648x3840 |
+    编辑接口返回与生图接口相同的 `ImagesResponse` 结构，生成图像 URL 位于 `data[].url`。`response_format` 固定为 `url`，暂不支持 `b64_json`。
+  </div>
+  <div>
 
-### 响应
-
-编辑接口返回与生图接口相同的 `ImagesResponse` 结构，生成图像 URL 位于 `data[].url`。`response_format` 固定为 `url`，暂不支持 `b64_json`。
+```json
+{
+  "created": 1713833628,
+  "data": [
+    {
+      "url": "https://example.com/generated-image.png"
+    }
+  ],
+  "model": "gpt-image-2.6-flare",
+  "output_format": "png",
+  "size": "1024x1024"
+}
+```
+  </div>
+</Columns>
