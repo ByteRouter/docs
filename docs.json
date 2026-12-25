@@ -48,7 +48,6 @@
               {
                 "group": "Image models",
                 "pages": [
-                  "en/api-reference/image-models",
                   "en/api-reference/gpt-image-2",
                   "en/api-reference/gpt-image-2-5",
                   "en/api-reference/gpt-image-2-6",
@@ -64,7 +63,6 @@
               {
                 "group": "Text models",
                 "pages": [
-                  "en/api-reference/text-models",
                   "en/api-reference/openai-chat-api",
                   "en/api-reference/claude-messages-api",
                   "en/api-reference/gemini-native"
@@ -73,7 +71,6 @@
               {
                 "group": "Video models",
                 "pages": [
-                  "en/api-reference/video-models",
                   "en/api-reference/happywan",
                   "en/api-reference/seedance-2-0",
                   "en/api-reference/seedance-2-5",
@@ -83,7 +80,6 @@
               {
                 "group": "Audio models",
                 "pages": [
-                  "en/api-reference/audio-models",
                   "en/api-reference/whisper-1-audio",
                   "en/api-reference/seed-audio"
                 ]
@@ -130,7 +126,6 @@
               {
                 "group": "图像模型",
                 "pages": [
-                  "zh/api-reference/image-models",
                   "zh/api-reference/gpt-image-2",
                   "zh/api-reference/gpt-image-2-5",
                   "zh/api-reference/gpt-image-2-6",
@@ -146,7 +141,6 @@
               {
                 "group": "文本模型",
                 "pages": [
-                  "zh/api-reference/text-models",
                   "zh/api-reference/openai-chat-api",
                   "zh/api-reference/claude-messages-api",
                   "zh/api-reference/gemini-native"
@@ -155,7 +149,6 @@
               {
                 "group": "视频模型",
                 "pages": [
-                  "zh/api-reference/video-models",
                   "zh/api-reference/happywan",
                   "zh/api-reference/seedance-2-0",
                   "zh/api-reference/seedance-2-5",
@@ -165,7 +158,6 @@
               {
                 "group": "音频模型",
                 "pages": [
-                  "zh/api-reference/audio-models",
                   "zh/api-reference/whisper-1-audio",
                   "zh/api-reference/seed-audio"
                 ]
