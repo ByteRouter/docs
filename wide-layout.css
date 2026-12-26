@@ -1,21 +1,45 @@
-/* Use the full viewport for docs while retaining the navigation, article, and examples columns. */
-[data-layout-item="layout"] {
-  --container-column: minmax(0, 1fr);
+/* Site-wide responsive layout: navigation | article | API examples. */
+
+:root {
+  --sidebar-width: 18rem;
 }
 
-[data-layout-item="content"] {
-  min-width: 0;
-  width: 100%;
-  max-width: none;
+/* API pages use a fixed 28rem example panel in theme v2. Let the article take
+   all remaining viewport space instead of inheriting a centered max-width. */
+@media (min-width: 1280px) {
+  [data-layout-item="content"] {
+    width: calc(100% - 28rem);
+    max-width: none;
+    min-width: 0;
+    margin-inline: 0;
+    flex: 1 1 auto;
+  }
+
+  :is([data-layout-item="side-panel"], [data-layout-item="right-rail"]) {
+    width: 28rem;
+    max-width: 28rem;
+    flex: 0 0 28rem;
+  }
+
+  [data-layout-item="article"] {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
 }
 
-[data-layout-item="article"] {
-  min-width: 0;
-  max-width: none;
-}
+/* Keep the standard single-column responsive behavior below the API rail
+   breakpoint; examples move into the page flow on smaller screens. */
+@media (max-width: 1279px) {
+  [data-layout-item="content"] {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
 
-@media (max-width: 1023px) {
-  [data-layout-item="layout"] {
-    --container-column: minmax(0, 1fr);
+  [data-layout-item="article"] {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
   }
 }
