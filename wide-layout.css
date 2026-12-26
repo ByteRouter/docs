@@ -8,14 +8,16 @@
    all remaining viewport space instead of inheriting a centered max-width. */
 @media (min-width: 1280px) {
   [data-layout-item="content"] {
-    width: calc(100% - 28rem);
+    /* This is a flex child beside the API example panel. Let flex distribute
+       the remaining width rather than calculating a fixed percentage width. */
+    width: auto;
     max-width: none;
     min-width: 0;
     margin-inline: 0;
-    flex: 1 1 auto;
+    flex: 1 1 0%;
   }
 
-  :is([data-layout-item="side-panel"], [data-layout-item="right-rail"]) {
+  :is([data-layout-item="side-panel"], [data-layout-item="right-rail"], [data-rail="examples"]) {
     width: 28rem;
     max-width: 28rem;
     flex: 0 0 28rem;
