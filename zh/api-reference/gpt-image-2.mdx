@@ -44,7 +44,7 @@ curl https://byterouter.ai/v1/images/generations \
 | --- | --- | --- |
 | `model` | string | 必填。使用支持的模型 ID。 |
 | `prompt` | string | 必填。图像描述，最大长度为 32,000 个字符。 |
-| `size` | string | 使用 `auto`（默认值）或标准尺寸，例如 `1024x1024`、`1536x1024`、`1024x1536`。Sunburst 和 Flare 也支持 `1536x864` 等自定义 `WIDTHxHEIGHT` 尺寸。已弃用的 `gpt-image-2` 和 `gpt-image-2-2026-04-21` 模型在 2027 年 2 月 10 日计划关闭前支持自定义尺寸。宽和高都必须是 16 的倍数，且不超过 3840 像素；宽高比必须在 1:3 到 3:1 之间，总像素数为 655,360 到 8,294,400。对于 GPT Image 2.5，高于 `2560x1440` 的分辨率属于实验功能。常见尺寸请参见下方表格。 |
+| `size` | string | 使用 `auto`（默认值）或标准尺寸，例如 `1024x1024` 等。自定义尺寸要求：<br/>1. 宽和高都必须是 16 的倍数。<br/>2. 宽和高都不能超过 3840 像素。<br/>3. 宽高比必须在 1:3 到 3:1 之间。<br/>4. 总像素数必须在 655,360 到 8,294,400 之间。常见尺寸请参见下方表格。 |
 | `quality` | `low` / `medium` / `high` / `xhigh` / `max` / `auto` | 输出质量，默认为 `auto`。 |
 | `background` | `transparent` / `opaque` / `auto` | 默认为 `auto`。透明输出需要 `png` 或 `webp`。 |
 | `output_format` | `png` / `webp` / `jpeg` / `gif` / `svg` | 输出格式，默认为 `png`。 |
@@ -169,32 +169,20 @@ curl https://byterouter.ai/images/edits \
 
 </RequestExample>
 
-### 编辑请求参数
+### 编辑专有请求参数
+
+模型、提示词、输出、流式传输和生图选项与上方的生成图像请求参数相同，以下不再重复。下面仅列出编辑专有或具有编辑特定行为的参数：
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |
-| `model` | string | 可选。使用支持的模型 ID。 |
-| `prompt` | string | 必填。编辑描述，长度为 1 到 32,000 个字符。 |
-| `size` | string | 输出尺寸使用 `auto`（默认值）或标准尺寸，例如 `1024x1024`、`1536x1024`、`1024x1536`。Sunburst 和 Flare 也支持自定义 `WIDTHxHEIGHT` 尺寸。宽和高都必须是 16 的倍数且不超过 3840 像素，宽高比必须在 1:3 到 3:1 之间，总像素数为 655,360 到 8,294,400。对于 GPT Image 2.5，高于 `2560x1440` 的分辨率属于实验功能。常见尺寸请参见下方表格。 |
-| `quality` | string | `low`、`medium`、`high`、`xhigh`、`max` 或 `auto`。 |
-| `background` | `transparent` / `opaque` / `auto` | 背景类型，默认为 `auto`。 |
-| `output_format` | string | `png`、`webp`、`jpeg`、`gif` 或 `svg`。 |
 | `images` | array | 必填，除非使用 `previous_request_id`。最多 16 张图像。 |
 | `images[].image_url` | string | 必填。HTTPS URL 或 Base64 Data URL。 |
-| `complexity` | `low` / `medium` / `high` | 规划复杂度。 |
 | `encrypted_edit_state` | string | 延续编辑时传入最新的编辑状态。 |
 | `input_fidelity` | `high` / `low` | 旧版输入匹配控制，GPT Image 2 及更高版本可省略。 |
 | `mask` | object | 可选遮罩，使用 `image_url` 或 `file_id`。 |
 | `markup` | object | 可选透明 PNG 标记图，GPT Image 2.5 和 2.6 支持。 |
-| `n` | integer | 编辑图像数量，范围 1 到 10，默认为 1。 |
-| `output_compression` | integer | `jpeg` 或 `webp` 的压缩级别，范围 0 到 100。 |
-| `partial_images` | integer | 部分图像数量，范围 0 到 3。 |
 | `previous_request_id` | string | 继续已保存的编辑请求；使用时可省略 `images`。 |
-| `safety_identifier` | string | 安全监控使用的稳定用户标识符。 |
 | `store` | boolean | 是否保存编辑以便使用 `previous_request_id`。 |
-| `stream` | boolean | 是否流式返回部分图像。 |
-| `svg` | object | SVG 生成配置；需要 `output_format=svg`。 |
-| `response_format` | `url` | 固定为 `url`。暂不支持 `b64_json`。 |
 
 
 ### 响应
