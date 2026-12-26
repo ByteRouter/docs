@@ -1,0 +1,21 @@
+/* Use the full viewport for docs while retaining the navigation, article, and examples columns. */
+[data-layout-item="layout"] {
+  --container-column: minmax(0, 1fr);
+}
+
+[data-layout-item="content"] {
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+}
+
+[data-layout-item="article"] {
+  min-width: 0;
+  max-width: none;
+}
+
+@media (max-width: 1023px) {
+  [data-layout-item="layout"] {
+    --container-column: minmax(0, 1fr);
+  }
+}
