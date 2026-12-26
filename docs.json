@@ -2,6 +2,8 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "ByteRouter",
+  "layout": "sidenav",
+  "mode": "wide",
   "colors": {
     "primary": "#050505",
     "light": "#ffffff",
