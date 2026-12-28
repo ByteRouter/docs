@@ -7,6 +7,7 @@ keywords: ['image generation', 'image editing', 'GPT Image', 'images/generations
 Supported model IDs:
 
 - `gpt-image-2`
+- `gpt-image-2-ext`
 
 ## 1. Generate an image
 
@@ -139,7 +140,7 @@ The response includes a `data` array. The generated image URL is returned in `da
 
 **POST** `/images/edits`
 
-Use a JSON request body and pass source images through `images[].image_url`. HTTPS URLs and Base64 data URLs are supported, with up to 16 images.
+Use a JSON request body and pass up to 16 source images through `images[].image_url`. Only HTTPS URLs are supported.
 
 ### JSON request
 
@@ -176,7 +177,7 @@ The model, prompt, output, streaming, and image-generation options are the same 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `images` | array | Required unless `previous_request_id` is used. Up to 16 images. |
-| `images[].image_url` | string | Required. HTTPS URL or Base64 data URL. |
+| `images[].image_url` | string | Required. HTTPS URL only. |
 | `encrypted_edit_state` | string | Send the latest edit state to continue an edit. |
 | `input_fidelity` | `high` / `low` | Legacy input matching control; omit for GPT Image 2 and later. |
 | `mask` | object | Optional mask using `image_url` or `file_id`. |
