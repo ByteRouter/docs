@@ -7,7 +7,9 @@ keywords: ['图像生成', '图像编辑', 'GPT Image', 'images/generations', 'i
 支持的模型 ID：
 
 - `gpt-image-2.5-sunburst`
+- `gpt-image-2.5-sunburst-ext`
 - `gpt-image-2.5-flare`
+- `gpt-image-2.5-flare-ext`
 
 ## 1. 生成图像
 
@@ -140,7 +142,7 @@ curl https://byterouter.ai/v1/images/generations \
 
 **POST** `/images/edits`
 
-编辑接口使用 JSON 请求体，主要通过 `images[].image_url` 传入源图像。支持 HTTPS URL 或 Base64 Data URL，最多 16 张图像。
+编辑接口使用 JSON 请求体，通过 `images[].image_url` 传入源图像，最多支持 16 张。仅支持 HTTPS URL。
 
 ### JSON 请求
 
@@ -177,7 +179,7 @@ curl https://byterouter.ai/images/edits \
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |
 | `images` | array | 必填，除非使用 `previous_request_id`。最多 16 张图像。 |
-| `images[].image_url` | string | 必填。HTTPS URL 或 Base64 Data URL。 |
+| `images[].image_url` | string | 必填。仅支持 HTTPS URL。 |
 | `encrypted_edit_state` | string | 延续编辑时传入最新的编辑状态。 |
 | `input_fidelity` | `high` / `low` | 旧版输入匹配控制，GPT Image 2 及更高版本可省略。 |
 | `mask` | object | 可选遮罩，使用 `image_url` 或 `file_id`。 |
