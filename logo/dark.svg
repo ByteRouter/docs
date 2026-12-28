@@ -5,12 +5,12 @@
    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
    xmlns:svg="http://www.w3.org/2000/svg"
    xmlns="http://www.w3.org/2000/svg"
-   viewBox="0 0 1333.3333 1333.3333"
-   height="1333.3333"
-   width="1333.3333"
+   viewBox="0 0 300 80"
+   height="80"
+   width="300"
    xml:space="preserve"
    id="svg2"
-   version="1.1"><metadata
+   version="1.1"><svg x="0" y="0" width="80" height="80" viewBox="0 0 1333.3333 1333.3333"><metadata
      id="metadata8"><rdf:RDF><cc:Work
          rdf:about=""><dc:format>image/svg+xml</dc:format><dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" /></cc:Work></rdf:RDF></metadata><defs
@@ -48,4 +48,4 @@
            id="g36"><path
              id="path38"
              style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
-             d="m 0,0 c 0,-41.004 -33.24,-74.244 -74.245,-74.244 -41.005,0 -74.245,33.24 -74.245,74.244 0,41.005 33.24,74.246 74.245,74.246 C -33.24,74.246 0,41.005 0,0" /></g></g></g></g></svg>
+             d="m 0,0 c 0,-41.004 -33.24,-74.244 -74.245,-74.244 -41.005,0 -74.245,33.24 -74.245,74.244 0,41.005 33.24,74.246 74.245,74.246 C -33.24,74.246 0,41.005 0,0" /></g></g></g></g></svg><text x="92" y="48" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">ByteRouter API Documents</text></svg>
