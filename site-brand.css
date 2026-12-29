@@ -1,0 +1,10 @@
+/* Show the site name beside the logo in Mintlify's navigation bar. */
+[data-layout-item="logo"]::after {
+  content: "ByteRouter API Documents";
+  margin-inline-start: 0.75rem;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
